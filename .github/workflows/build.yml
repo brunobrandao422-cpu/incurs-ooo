@@ -31,7 +31,7 @@ jobs:
           for name in ("CannonBlockEntity.java", "BombBlockEntity.java"):
               p = base / name
               s = p.read_text()
-              old = "    @Override\\n    public AABB getRenderBoundingBox()"
+              old = "    @Override\n    public AABB getRenderBoundingBox()"
               if old not in s:
                   raise SystemExit(f"Expected render bounding box annotation was not found in {name}")
               p.write_text(s.replace(old, "    public AABB getRenderBoundingBox()", 1))
