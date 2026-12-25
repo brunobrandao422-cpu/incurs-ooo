@@ -27,13 +27,12 @@ jobs:
           chmod +x source/proj/gradlew
           python3 - <<'PY'
           from pathlib import Path
-          for name in ("BombBlockEntity.java", "CannonBlockEntity.java"):
-              p = Path("source/proj/src/main/java/dev/incursions/block") / name
-              s = p.read_text()
-              old = "    @Override\\n    public AABB getRenderBoundingBox()"
-              if old not in s:
-                  raise SystemExit(f"Expected getRenderBoundingBox annotation was not found in {name}")
-              p.write_text(s.replace(old, "    public AABB getRenderBoundingBox()", 1))
+          p = Path("source/proj/src/main/java/dev/incursions/block/CannonBlockEntity.java")
+          s = p.read_text()
+          old = "    @Override\n    public AABB getRenderBoundingBox()"
+          if old not in s:
+              raise SystemExit("Expected CannonBlockEntity render bounding box annotation was not found")
+          p.write_text(s.replace(old, "    public AABB getRenderBoundingBox()", 1))
           PY
 
       - name: Build mod
