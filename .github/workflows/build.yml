@@ -23,7 +23,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -q "incursions-mod (2).zip" -d source
+          unzip -q "incursions-mod (3).zip" -d source
           chmod +x source/proj/gradlew
           python3 - <<'PY'
           from pathlib import Path
